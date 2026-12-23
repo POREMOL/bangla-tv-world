@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="BANGLA TV WORLD — অফিসিয়াল টিভি চ্যানেল ও ভিডিওর ডিরেক্টরি">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>BANGLA TV WORLD</title>
+<style>
+:root{--bg:#f3f5f9;--panel:#fff;--text:#172033;--muted:#687386;--line:#e2e7ef;--accent:#1769e0;--soft:#eaf2ff}
+:root[data-theme="dark"]{--bg:#0d1422;--panel:#172235;--text:#edf3ff;--muted:#aab7ca;--line:#2b3a51;--accent:#70a7ff;--soft:#203552}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(125deg,#102b55,#1769e0);color:white;padding:22px 16px 18px}
+.top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#fff;color:#1459b5;display:grid;place-items:center;font-weight:900;font-size:18px}
+h1{font-size:clamp(20px,4vw,29px);margin:0}.tag{font-size:12px;opacity:.85;margin-top:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:white;font-weight:650;cursor:pointer}
+header button{background:#ffffff20;border:1px solid #ffffff55}.wrap{max-width:1050px;margin:18px auto;padding:0 14px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.hero h2{margin:0 0 6px;font-size:19px}.hero p{margin:0;color:var(--muted);font-size:14px}
+.searchrow{display:flex;gap:9px;margin:16px 0;flex-wrap:wrap}
+input,select,textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%}
+#search{flex:1;min-width:190px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.chip{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:8px 12px;border-radius:30px}
+.chip.active{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;min-height:150px;display:flex;flex-direction:column;gap:9px}
+.cardtop{display:flex;align-items:center;gap:11px}.chlogo{width:45px;height:45px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:18px;overflow:hidden}
+.chlogo img{width:100%;height:100%;object-fit:contain}.card h3{font-size:16px;margin:0}.meta{color:var(--muted);font-size:12px}.desc{color:var(--muted);font-size:13px;flex:1}
+.cardactions{display:flex;gap:8px}.cardactions a,.cardactions button{flex:1;text-align:center;text-decoration:none;font-size:13px;padding:9px 8px}
+.secondary{background:var(--soft);color:var(--accent)}.empty{padding:35px 15px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);width:min(600px,calc(100% - 24px));max-height:90vh;padding:0}
+dialog::backdrop{background:#0009}.modalhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalbody{padding:18px;display:grid;gap:11px;overflow:auto}.field{display:grid;gap:5px}.field label{font-size:13px;color:var(--muted)}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adminlist{display:grid;gap:8px}.adminitem{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px}
+.small{font-size:12px;color:var(--muted)}.danger{background:#c62828}.outline{background:transparent;color:var(--text);border:1px solid var(--line)}
+@media(max-width:520px){.formrow{grid-template-columns:1fr}.top{align-items:flex-start}.actions{justify-content:flex-end}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand"><div class="logo">BTW</div><div><h1>BANGLA TV WORLD</h1><div class="tag">আপনার টিভি ও ভিডিও ডিরেক্টরি</div></div></div>
+ <div class="actions"><button id="themeBtn" type="button">◐ থিম</button><button id="installBtn" type="button" hidden>অ্যাপ ইনস্টল</button><button id="adminBtn" type="button">অ্যাডমিন</button></div>
+</div></header>
+<main class="wrap">
+ <section class="hero"><div><h2>পছন্দের চ্যানেল খুঁজুন</h2><p>শুধু অফিসিয়াল ও অনুমোদিত দেখার লিংক ব্যবহার করুন।</p></div><div class="small" id="count">০টি চ্যানেল</div></section>
+ <div class="searchrow"><input id="search" type="search" placeholder="চ্যানেলের নাম লিখে খুঁজুন…"><button id="favOnly" class="secondary" type="button">★ প্রিয়</button></div>
+ <nav class="filters" id="filters"></nav>
+ <section class="grid" id="channelGrid"></section>
+ <footer>BANGLA TV WORLD · কনটেন্টের মালিকানা সংশ্লিষ্ট সম্প্রচারকারীর।<br>এই অ্যাপ নিজে কোনো টিভি সম্প্রচার হোস্ট বা পুনঃপ্রচার করে না।</footer>
+</main>
+
+<dialog id="loginDialog"><div class="modalhead"><b>অ্যাডমিন প্রবেশ</b><button class="outline" data-close="loginDialog">বন্ধ</button></div><form id="loginForm" class="modalbody"><div class="field"><label>অ্যাডমিন PIN</label><input id="pin" type="password" inputmode="numeric" required placeholder="PIN লিখুন"></div><button>প্রবেশ করুন</button><p class="small">ডেমো PIN: 1234। প্রকাশের আগে কোডে ADMIN_PIN পরিবর্তন করুন। এটি নিরাপদ সার্ভার-লগইন নয়; শুধু এই ডিভাইসের সাধারণ লক।</p></form></dialog>
+
+<dialog id="adminDialog"><div class="modalhead"><b>চ্যানেল অ্যাডমিন প্যানেল</b><button class="outline" data-close="adminDialog">বন্ধ</button></div>
+<div class="modalbody">
+ <form id="channelForm">
+  <input type="hidden" id="editId">
+  <div class="field"><label>চ্যানেলের নাম *</label><input id="chName" required maxlength="70" placeholder="যেমন: Example TV"></div>
+  <div class="formrow">
+   <div class="field"><label>বিভাগ *</label><select id="chCategory"><option>বাংলাদেশ</option><option>আন্তর্জাতিক</option><option>সংবাদ</option><option>খেলাধুলা</option><option>বিনোদন</option><option>শিক্ষা</option><option>ইসলামিক</option><option>অন্যান্য</option></select></div>
+   <div class="field"><label>লোগোর URL (ঐচ্ছিক)</label><input id="chLogo" type="url" placeholder="https://..."></div>
+  </div>
+  <div class="field"><label>অফিসিয়াল দেখার লিংক *</label><input id="chUrl" type="url" required placeholder="https://প্রতিষ্ঠানের-অফিসিয়াল-লিংক"></div>
+  <div class="field"><label>সংক্ষিপ্ত বিবরণ</label><textarea id="chDesc" rows="2" maxlength="220" placeholder="চ্যানেল সম্পর্কে লিখুন"></textarea></div>
+  <div class="actions"><button type="submit">সংরক্ষণ করুন</button><button class="outline" type="button" id="resetForm">ফর্ম পরিষ্কার</button></div>
+ </form>
+ <hr style="border:0;border-top:1px solid var(--line);width:100%">
+ <b>চ্যানেল তালিকা</b><div id="adminList" class="adminlist"></div>
+ <div class="actions"><button class="secondary" id="exportBtn" type="button">ডেটা Export</button><button class="secondary" id="importBtn" type="button">ডেটা Import</button><button class="danger" id="logoutBtn" type="button">লগআউট</button><input id="importFile" type="file" accept="application/json" hidden></div>
+ <p class="small">সীমাবদ্ধতা: এই সংস্করণে চ্যানেল ডেটা localStorage-এ থাকে। যে ডিভাইসে অ্যাডমিন পরিবর্তন করবেন, শুধু সেই ডিভাইসেই পরিবর্তন দেখা যাবে। সব দর্শকের জন্য একই তালিকা ও নিরাপদ লগইন পেতে পরবর্তী ধাপে সার্ভার-ভিত্তিক ডেটাবেস লাগবে।</p>
+</div></dialog>
+<script>
+const ADMIN_PIN = "1234"; // প্রকাশের আগে নিজের PIN দিন; এটি নিরাপদ authentication নয়।
+const STORE_KEY = "btw_channels_v1", FAV_KEY = "btw_favorites_v1", THEME_KEY = "btw_theme";
+const categories = ["সব","বাংলাদেশ","আন্তর্জাতিক","সংবাদ","খেলাধুলা","বিনোদন","শিক্ষা","ইসলামিক","অন্যান্য"];
+let channels = loadChannels(), selectedCategory = "সব", favOnly = false;
+const $ = id => document.getElementById(id);
+function loadChannels(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]")}catch(e){return []}}
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(channels));render()}
+function favorites(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||"[]")}catch(e){return []}}
+function safeUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:null}catch(e){return null}}
+function renderFilters(){
+ $("filters").innerHTML="";
+ categories.forEach(c=>{const b=document.createElement("button");b.className="chip"+(selectedCategory===c?" active":"");b.textContent=c;b.onclick=()=>{selectedCategory=c;render()};$("filters").append(b)});
+}
+function render(){
+ renderFilters(); const q=$("search").value.trim().toLowerCase(), favs=favorites();
+ const list=channels.filter(c=>(selectedCategory==="সব"||c.category===selectedCategory)&&(!favOnly||favs.includes(c.id))&&((c.name+" "+c.category+" "+(c.desc||"")).toLowerCase().includes(q)));
+ $("count").textContent=channels.length+"টি চ্যানেল";
+ $("channelGrid").innerHTML="";
+ if(!list.length){const e=document.createElement("div");e.className="empty";e.style.gridColumn="1/-1";e.innerHTML=channels.length?"এই বিভাগে কোনো চ্যানেল পাওয়া যায়নি।":"এখনো কোনো চ্যানেল যোগ করা হয়নি। অ্যাডমিন থেকে অনুমোদিত চ্যানেলের তথ্য যোগ করুন।";$("channelGrid").append(e)}
+ list.forEach(c=>{
+  const card=document.createElement("article");card.className="card";
+  const top=document.createElement("div");top.className="cardtop";
+  const logo=document.createElement("div");logo.className="chlogo";
+  const safeLogo=safeUrl(c.logo||"");
+  if(safeLogo){const img=document.createElement("img");img.src=safeLogo;img.alt="";img.onerror=()=>{logo.textContent=c.name.slice(0,2).toUpperCase()};logo.append(img)}else logo.textContent=c.name.slice(0,2).toUpperCase();
+  const names=document.createElement("div");const h=document.createElement("h3");h.textContent=c.name;const m=document.createElement("div");m.className="meta";m.textContent=c.category;names.append(h,m);top.append(logo,names);
+  const d=document.createElement("div");d.className="desc";d.textContent=c.desc||"অফিসিয়াল ওয়েবসাইট বা অ্যাপে দেখতে ক্লিক করুন।";
+  const acts=document.createElement("div");acts.className="cardactions";
+  const url=safeUrl(c.url);const a=document.createElement("a");a.className="btn";a.textContent="অফিসিয়ালভাবে দেখুন";a.target="_blank";a.rel="noopener noreferrer";a.href=url||"#";if(!url){a.removeAttribute("href");a.textContent="লিংক যাচাই প্রয়োজন"}
+  const f=document.createElement("button");f.className="secondary";f.textContent=favs.includes(c.id)?"★ প্রিয়":"☆ প্রিয়";f.onclick=()=>{let x=favorites();x=x.includes(c.id)?x.filter(v=>v!==c.id):[...x,c.id];localStorage.setItem(FAV_KEY,JSON.stringify(x));render()};
+  acts.append(a,f);card.append(top,d,acts);$("channelGrid").append(card);
+ });
+ $("favOnly").classList.toggle("active",favOnly);
+ renderAdminList();
+}
+function resetForm(){$("channelForm").reset();$("editId").value=""}
+function renderAdminList(){
+ const box=$("adminList");if(!box)return;box.innerHTML="";
+ if(!channels.length){box.textContent="কোনো চ্যানেল যোগ করা হয়নি।";return}
+ channels.forEach(c=>{const row=document.createElement("div");row.className="adminitem";const n=document.createElement("span");n.textContent=c.name+" · "+c.category;const actions=document.createElement("span");
+ const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.onclick=()=>{$("editId").value=c.id;$("chName").value=c.name;$("chCategory").value=c.category;$("chLogo").value=c.logo||"";$("chUrl").value=c.url;$("chDesc").value=c.desc||"";window.scrollTo(0,0)};
+ const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>{if(confirm("এই চ্যানেলটি মুছে ফেলবেন?")){channels=channels.filter(x=>x.id!==c.id);save()}};
+ actions.append(edit,del);row.append(n,actions);box.append(row)});
+}
+$("search").addEventListener("input",render);$("favOnly").onclick=()=>{favOnly=!favOnly;render()};
+$("themeBtn").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem(THEME_KEY,t)};
+document.documentElement.dataset.theme=localStorage.getItem(THEME_KEY)||"light";
+$("adminBtn").onclick=()=>$("loginDialog").showModal();
+$("loginForm").onsubmit=e=>{e.preventDefault();if($("pin").value===ADMIN_PIN){$("loginDialog").close();$("pin").value="";$("adminDialog").showModal()}else alert("ভুল PIN")};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$("channelForm").onsubmit=e=>{e.preventDefault();const url=safeUrl($("chUrl").value),logo=$("chLogo").value.trim();if(!url){alert("সঠিক http/https অফিসিয়াল লিংক দিন");return}if(logo&&!safeUrl(logo)){alert("লোগোর URL সঠিক নয়");return}
+ const id=$("editId").value||("ch_"+Date.now());const item={id,name:$("chName").value.trim(),category:$("chCategory").value,url,logo,desc:$("chDesc").value.trim()};
+ const i=channels.findIndex(c=>c.id===id);if(i>=0)channels[i]=item;else channels.push(item);save();resetForm();alert("এই ডিভাইসে সংরক্ষণ হয়েছে।")};
+$("resetForm").onclick=resetForm;$("logoutBtn").onclick=()=>$("adminDialog").close();
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(channels,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bangla-tv-world-channels.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(x=>x.name&&x.url&&safeUrl(x.url)))throw Error();channels=data;save();alert("Import সম্পন্ন");}catch(err){alert("ফাইলটি সঠিক Channel JSON নয়")}e.target.value=""};
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+let deferredPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").hidden=false});
+$("installBtn").onclick=async()=>{if(!deferredPrompt){alert("ব্রাউজারের মেনু থেকে Add to Home screen নির্বাচন করুন।");return}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("installBtn").hidden=true};
+render();
+</script>
+</body></html>
