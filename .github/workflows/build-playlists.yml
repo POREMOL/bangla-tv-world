@@ -1,0 +1,51 @@
+name: Build channel catalogue and deploy site
+on:
+  push:
+    paths:
+      - 'playlists/**'
+      - 'channels.json'
+      - 'scripts/build_playlists.py'
+      - '.github/workflows/build-playlists.yml'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'icon-*.png'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build channels.json from M3U files
+        run: python3 scripts/build_playlists.py
+      - name: Commit updated catalogue
+        run: |
+          if ! git diff --quiet -- channels.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add channels.json
+            git commit -m "Update channel catalogue from M3U playlists"
+            git push
+          fi
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
